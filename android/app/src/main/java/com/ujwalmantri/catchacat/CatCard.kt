@@ -1,0 +1,34 @@
+package com.ujwalmantri.catchacat
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.ujwalmantri.catchacat.ui.theme.CatchACatTheme
+
+@Composable
+fun CatCard(cat: Cat, modifier: Modifier = Modifier){
+    Card(modifier = modifier.fillMaxWidth().padding(16.dp)){
+        Column(modifier = Modifier.padding(16.dp)){
+            Text(cat.name, style = MaterialTheme.typography.titleLarge)
+            Text("Locality: ${cat.locality}")
+            Text("Number of Sightings: ${cat.numberOfSightings}")
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CatCardPreview(){
+    CatchACatTheme {
+        CatCard(
+            cat = Cat(id = 1, name = "Mereoleona", locality = "Kothrud")
+        )
+    }
+}

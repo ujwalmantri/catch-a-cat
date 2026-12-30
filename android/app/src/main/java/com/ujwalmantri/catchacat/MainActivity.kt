@@ -20,32 +20,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             CatchACatTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Ujwal",
+                    CatCard(
+                        cat = Cat(id = 1, name = "Mochi", locality = "Kothrud"),
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
         }
     }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hi $name! A new cat is worth ${calculatePoints(true)} points.",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CatchACatTheme {
-        Greeting("Ujwal")
-    }
-}
-
-fun calculatePoints(isNewCat: Boolean): Int{
-    return if (isNewCat) 5 else 1
 }
