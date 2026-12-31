@@ -4,7 +4,7 @@ data class Cat(
     val id: Int,
     val name: String,
     val locality: String,
-    var numberOfSightings: Int = 1
+    val numberOfSightings: Int = 1
 )
 
 fun describe(cat: Cat): String {
