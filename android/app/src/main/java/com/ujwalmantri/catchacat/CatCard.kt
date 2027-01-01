@@ -19,18 +19,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.RectangleShape
 
 @Composable
-fun CatCard(cat: Cat, modifier: Modifier = Modifier){
-
-    var current by remember { mutableStateOf(cat) }
+fun CatCard(
+    cat: Cat,
+    onSighting: () -> Unit,
+    modifier: Modifier = Modifier
+){
 
     Card(modifier = modifier.fillMaxWidth().padding(16.dp)){
         Column(modifier = Modifier.padding(16.dp)){
-            Text(current.name, style = MaterialTheme.typography.titleLarge)
-            Text("Locality: ${current.locality}")
-            Text("Number of Sightings: ${current.numberOfSightings}")
-            Button(onClick = {
-                current = current.copy(numberOfSightings = current.numberOfSightings + 1)
-            },
+            Text(cat.name, style = MaterialTheme.typography.titleLarge)
+            Text("Locality: ${cat.locality}")
+            Text("Number of Sightings: ${cat.numberOfSightings}")
+            Button(
+                onClick = onSighting,
                 shape = RectangleShape
             ){
                 Text("I saw this Cat!")
@@ -44,7 +45,8 @@ fun CatCard(cat: Cat, modifier: Modifier = Modifier){
 fun CatCardPreview(){
     CatchACatTheme {
         CatCard(
-            cat = Cat(id = 1, name = "Mereoleona", locality = "Kothrud")
+            cat = Cat(id = 1, name = "Mereoleona", locality = "Kothrud"),
+            onSighting = {}
         )
     }
 }
