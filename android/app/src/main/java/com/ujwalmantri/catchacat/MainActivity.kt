@@ -20,8 +20,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             CatchACatTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CatCard(
-                        cat = Cat(id = 1, name = "Mochi", locality = "Kothrud"),
+                    CatList(
+                        initial = sampleCats,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
