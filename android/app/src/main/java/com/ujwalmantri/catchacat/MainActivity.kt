@@ -20,11 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CatchACatTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CatList(
-                        initial = sampleCats,
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                    CameraScreen(modifier = Modifier.padding(innerPadding))                }
             }
         }
     }
